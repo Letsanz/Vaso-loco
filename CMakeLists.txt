@@ -1,9 +1,9 @@
 cmake_minimum_required(VERSION 3.22)
 
-# Runtime estático: el .vst3 no necesita instalar Visual C++ Redistributable
+# Runtime estático: el .vst3 no necesita Visual C++ Redistributable
 set(CMAKE_MSVC_RUNTIME_LIBRARY "MultiThreaded$<$<CONFIG:Debug>:Debug>")
 
-project(VasoLoco VERSION 1.0.0)
+project(VasoLoco VERSION 2.0.0)
 
 include(FetchContent)
 FetchContent_Declare(JUCE
@@ -16,7 +16,7 @@ juce_add_plugin(VasoLoco
     COMPANY_NAME "Vaso Loco Audio"
     PRODUCT_NAME "Vaso Loco"
     PLUGIN_MANUFACTURER_CODE Vslc
-    PLUGIN_CODE Vlc1
+    PLUGIN_CODE Vlc2
     FORMATS VST3 Standalone
     IS_SYNTH FALSE
     NEEDS_MIDI_INPUT FALSE
@@ -26,6 +26,7 @@ juce_add_plugin(VasoLoco
 
 target_sources(VasoLoco PRIVATE
     Source/PluginProcessor.cpp
+    Source/Presets.cpp
     Source/PluginEditor.cpp)
 
 target_compile_features(VasoLoco PRIVATE cxx_std_17)

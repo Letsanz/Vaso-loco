@@ -1,23 +1,23 @@
-# Vaso Loco (VST3, Windows 64 bits)
+# Vaso Loco Ultra v2.1 (VST3, Windows 64 bits)
 
-Distorsión de bajo + simulación de gabinete, hecha con JUCE 8.
+Plataforma de bajo con preamp tipo B7K / Vintage, efectos, cabinas y EQ. Hecho con JUCE 8.
 
-## Controles
-Input · Gate · Gain · Bass · Mids · Treble · Presence · Blend · Level · Output (todas 0–10) + botón CAB.
-Doble clic en una perilla = valor por defecto.
+## Contenido
+- Preamp: B7K Ultra y Vintage Ultra. Drive, Level, Blend, Master, Attack (3 pos), Grunt (3 pos),
+  Bass, Lo Mids (500 Hz / 1 kHz / 250 Hz), Hi Mids (1.5 kHz / 3 kHz / 750 Hz), Treble.
+  Pedales Distortion y Bypass con LED.
+- Pre efectos: Compressor, Auto-Wah, Octaver, Fuzz.
+- Cabinas: 2x10 y 8x10, posición de micro, Tweeter, Sub Kick, Bass Reflex.
+- EQ gráfico de 9 bandas + High Pass / Low Pass.
+- Post efectos: Chorus (graves centrados) y Delay (con ping-pong).
+- Global: Input, Gate, Output, Transpose (-12 a +12 semitonos) y Global Lock (mantiene Input, Gate, Output y Transpose al cambiar de preset).
+- 30 presets originales (menú superior y lista de programas del DAW).
 
-## Presets (8, aparecen en el menú del plugin y en la lista de presets del DAW)
-Init, Clean Sub, Modern Metal, Grind Rock, Vintage Fuzz, Djent Clank, Slap Punch, DI Raw (sin cab)
-
-## Cómo obtener el .vst3 para Windows (sin instalar nada)
-1. Crea un repositorio en GitHub y sube TODO el contenido de esta carpeta (incluida .github).
-2. Ve a la pestaña Actions -> "Build Vaso Loco (Windows VST3)" -> Run workflow.
-3. Al terminar (~10 min) descarga el artefacto "VasoLoco-VST3-Windows".
-4. Copia la carpeta "Vaso Loco.vst3" a:  C:\Program Files\Common Files\VST3\
-5. Reaper / Cubase / FL Studio: re-escanea plugins (en FL Studio: Options > Manage plugins > Find installed plugins).
-
-## Compilar en tu PC (opcional)
-Requiere Visual Studio 2022 (Desktop C++) y CMake:
-    cmake -B build -G "Visual Studio 17 2022" -A x64
-    cmake --build build --config Release --target VasoLoco_VST3
-Resultado: build\VasoLoco_artefacts\Release\VST3\Vaso Loco.vst3
+## Cómo reemplazar el proyecto en tu GitHub
+1. Descomprime este zip.
+2. En tu repositorio: Add file > Upload files.
+3. Arrastra TODO el contenido (CMakeLists.txt, LEEME.md, carpeta Source, carpeta .github).
+   Los archivos con el mismo nombre se reemplazan; Presets.cpp es nuevo.
+4. Commit changes. La compilación empieza sola (pestaña Actions, ~10 min).
+5. Descarga el artefacto VasoLoco-VST3-Windows y copia "Vaso Loco.vst3" a
+   C:\Program Files\Common Files\VST3\
